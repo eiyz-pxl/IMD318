@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laman web peribadi Muhammad Faiz - Pelajar Sains Komputer yang bersemangat. Kenali latar belakang, pendidikan, hobi, dan banyak lagi.">
+    <meta name="keywords" content="Muhammad Faiz, portfolio, laman web peribadi, pelajar, sains komputer">
+    <meta name="author" content="Muhammad Faiz">
+    <title>Muhammad Faiz | My Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION BAR
+         ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#home" class="nav-logo">MuhammadFaiz<span style="color: #06d6a0;">.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#hobi">Hobby</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#achievement">Achievement</a></li>
+                <li><a href="#contact">Contact Me</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         SECTION 1: HOME (Hero)
+         ============================================ -->
+    <section id="home">
+        <!-- Background Image -->
+        <div class="hero-bg">
+            <img src="images/hero-bg.png" alt="Latar belakang hero abstrak" width="1920" height="1080">
+        </div>
+
+        <!-- Animated Particles -->
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Floating Shapes -->
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-greeting">
+                        <span class="wave">👋</span> Assalamualaikum &amp; Welcome
+                    </p>
+                    <h1 class="hero-name">
+                        I'm <span class="highlight">Muhammad Faiz</span>
+                    </h1>
+                    <p class="hero-tagline">
+                        <em>Student of Information Science</em> with high spirit in creating <b>meaningful</b> and <b>innovative</b> digital experiences.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary" onclick="showGreeting()">
+                            ✉️ Contact Me
+                        </a>
+                        <a href="#about" class="btn btn-outline">
+                            📖 About Me
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="profile-frame">
+                        <img src="images/profile.png" alt="Foto profil Muhammad Faiz" width="340" height="340">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 2: LATAR BELAKANG (About)
+         ============================================ -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">Background</h2>
+            <p class="section-subtitle fade-in">Get to know me better</p>
+
+            <div class="about-grid">
+                <div class="about-text slide-left">
+                    <span class="badge badge-primary">About Me</span>
+                    <h3 style="margin-top: 16px;">A Student who is <span style="color: #06d6a0;">passionate</span> &amp; <span style="color: #ffd166;">creative</span>
+                    </h3>
+                    <p>
+                        My full name is <b>Muhammad Faiz bin Ahmad Zulkefli</b>. 
+                        I am <b style="color: #5b82f0;">22 years old</b> from 
+                        <i>Sungai Petani, Kedah</i>. I am currently pursuing a diploma in 
+                        <b>Diploma of Information Science</b>
+                    </p>
+                    <p>
+                        I have a deep interest in 
+                        <b style="color: #ef476f;">web development</b>, 
+                        <b style="color: #8338ec;">artificial intelligence</b>, and 
+                        <b style="color: #ffd166;">software engineering</b>. 
+                        My mission is to use technology to bring 
+                        <i>positive impact</i> to society.
+                    </p>
+                    <p>
+                        <span style="color: #adadc4; font-style: italic;">
+                            "Mulakan projek dengan bismillah supaya tidak berakhir dengan astaghfirullah" ~Faiz
+                        </span>
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">3.11</div>
+                            <div class="stat-label">CGPA</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image-wrapper slide-right">
+                    <iframe 
+                        id="aboutVideo"
+                        loading="lazy"
+                        data-src="https://www.youtube.com/embed/g0i0OcnSgkE?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=g0i0OcnSgkE&controls=1&modestbranding=1&rel=0&playsinline=1" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 3: PENDIDIKAN (Education)
+         ============================================ -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title fade-in">Education</h2>
+            <p class="section-subtitle fade-in">My academic journey from school to university</p>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2023 - Now</span>
+                        <h3>Universiti Teknologi Mara Malaysia (UiTM)</h3>
+                        <p>
+                            <b>Diploma of Information Science</b> 
+                            <br><i style="color: #06d6a0;">CGPA: 3.11</i>
+                            <br>Specialising in <em>Managing</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2021 - 2023</span>
+                        <h3>Kolej Agama Sultan Abdul Halim</h3>
+                        <p>
+                            <b>Sijil Pelajaran Malaysia (SPM)</b>
+                            <br><i style="color: #ffd166;">1A 5B</i>
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2010 - 2015</span>
+                        <h3>SK Bukit Kiara, Sungai Petani</h3>
+                        <p>
+                            <b>Ujian Penilaian Sekolah Rendah (UPSR)</b>
+                            <br>Pengawas sekolah
+                    </div>
+                </div>
+            </div>
+
+
+    <!-- ============================================
+         SECTION 4: HOBI (Hobby)
+         ============================================ -->
+    <section id="hobi">
+        <div class="container">
+            <h2 class="section-title fade-in">Hobby &amp; Interest</h2>
+            <p class="section-subtitle fade-in">Activities I enjoy in my free time</p>
+
+            <div class="hobby-grid">
+                <div class="hobby-card fade-in">
+                    <span class="hobby-icon" style="font-weight: 800; font-family: var(--font-heading);">&lt;/&gt;</span>
+                    <h3>Coding</h3>
+                    <p>Learning new programming languages and building <i>open-source</i> projects.</p>
+                </div>
+                <div class="hobby-card fade-in">
+                    <span class="hobby-icon">🎮</span>
+                    <h3>Video Games</h3>
+                    <p>Playing <b style="color: #8338ec;">strategy</b> and <i>RPG</i> games for entertainment.</p>
+                </div>
+                <div class="hobby-card fade-in">
+                    <span class="hobby-icon">📚</span>
+                    <h3>Exploring</h3>
+                    <p>Love exploring new things, <b>about technology</b>, <i>science fiction</i>, and self-development.</p>
+                </div>
+                <div class="hobby-card fade-in">
+                    <span class="hobby-icon">📸</span>
+                    <h3>Photography</h3>
+                    <p>Capturing the beauty of <b style="color: #ef476f;">nature</b> and <i>everyday life</i>.</p>
+                </div>
+                <div class="hobby-card fade-in">
+                    <span class="hobby-icon">🏋️</span>
+                    <h3>Gym</h3>
+                    <p>Working out at the <b style="color: #06d6a0;">gym</b> to maintain physical fitness and health.</p>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 5: GALLERY
+         ============================================ -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title fade-in">Gallery</h2>
+            <p class="section-subtitle fade-in">Collection of my memories</p>
+
+            <div class="gallery-wrapper fade-in">
+                <!-- Navigation Arrows -->
+                <button class="gallery-nav prev" id="galleryPrevBtn">❮</button>
+                
+                <!-- Gallery Track -->
+                <div class="gallery-carousel">
+                    <div class="gallery-track" id="galleryTrack">
+                        <!-- Image 1 to 10 -->
+                        <div class="gallery-slide"><img src="images/gallery1.jpg" alt="Gallery 1"></div>
+                        <div class="gallery-slide"><img src="images/gallery2.jpg" alt="Gallery 2"></div>
+                        <div class="gallery-slide"><img src="images/gallery3.jpg" alt="Gallery 3"></div>
+                        <div class="gallery-slide"><img src="images/gallery4.jpg" alt="Gallery 4"></div>
+                        <div class="gallery-slide"><img src="images/gallery5.jpg" alt="Gallery 5"></div>
+                        <div class="gallery-slide"><img src="images/gallery6.jpg" alt="Gallery 6"></div>
+                        <div class="gallery-slide"><img src="images/gallery7.jpg" alt="Gallery 7"></div>
+                        <div class="gallery-slide"><img src="images/gallery8.jpg" alt="Gallery 8"></div>
+                        <div class="gallery-slide"><img src="images/gallery9.jpg" alt="Gallery 9"></div>
+                        <div class="gallery-slide"><img src="images/gallery10.jpg" alt="Gallery 10"></div>
+                    </div>
+                </div>
+
+                <button class="gallery-nav next" id="galleryNextBtn">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 6: ACHIEVEMENT
+         ============================================ -->
+    <section id="achievement">
+        <div class="container">
+            <h2 class="section-title fade-in">Achievement</h2>
+            <p class="section-subtitle fade-in">Several achievements and awards I have received</p>
+
+            <div class="glass-card fade-in" style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 16px; color: var(--text-primary);">
+                    🏆 Achievement Summary
+                </h3>
+                <p style="color: var(--text-secondary); margin-bottom: 32px;">
+                    Throughout my academic and co-curricular journey, I have achieved several awards and certificates of appreciation in various fields. To see more details about my achievements, please visit the Achievement page.
+                </p>
+                
+                <a href="achievement.html" class="btn btn-primary">
+                    View Achievement Details ➔
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 7: CONTACT ME
+         ============================================ -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Contact Me</h2>
+            <p class="section-subtitle fade-in">Have questions or want to connect? Don't hesitate to reach out!</p>
+
+            <div class="contact-layout">
+                <!-- Contact Info -->
+                <div class="contact-info slide-left">
+                    <h3>Let's Connect 🤝</h3>
+                    <p>
+                        I am always open to <b>new opportunities</b>, 
+                        <i>project collaborations</i>, or just <em style="color: #06d6a0;">chatting about technology</em>.
+                    </p>
+
+                    <!-- Email Link (hyperlink mailto) -->
+                    <div class="contact-item">
+                        <div class="contact-icon email-icon">📧</div>
+                        <div class="contact-item-text">
+                            <span>Email</span>
+                            <span>
+                                <a href="mailto:izzcem04@gmail.com" title="Send email to Muhammad Faiz">
+                                    izzcem04@gmail.com
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="contact-item">
+                        <div class="contact-icon phone-icon">📱</div>
+                        <div class="contact-item-text">
+                            <span>Phone</span>
+                            <span>+60 19-935 2469</span>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="contact-item">
+                        <div class="contact-icon location-icon">📍</div>
+                        <div class="contact-item-text">
+                            <span>Location</span>
+                            <span>Sungai Petani, Kedah</span>
+                        </div>
+                    </div>
+
+                    <!-- External links list -->
+                    <ul class="styled-list" style="margin-top: 20px;">
+                        <li><a href="https://kedah.uitm.edu.my/" target="_blank" rel="noopener noreferrer"><b>UiTM</b></a> — My university website</li>
+                        <li><a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer"><b>W3Schools</b></a> — Web learning reference</li>
+                    </ul>
+                </div>
+
+                <!-- Contact Form (HTML Form) -->
+                <div class="contact-form slide-right">
+                    <h3>📝 Contact Form</h3>
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        
+                        <!-- Text Input: Nama -->
+                        <div class="form-group">
+                            <label for="nama">Full Name <span style="color: #ef476f;">*</span></label>
+                            <input type="text" id="nama" name="nama" placeholder="Enter your full name" required>
+                        </div>
+
+                        <!-- Text Input: Email -->
+                        <div class="form-group">
+                            <label for="email">Email Address <span style="color: #ef476f;">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                        </div>
+
+                        <!-- Text Input: Telefon -->
+                        <div class="form-group">
+                            <label for="telefon">Phone Number</label>
+                            <input type="tel" id="telefon" name="telefon" placeholder="+60 12-345 6789">
+                        </div>
+
+                        <!-- Radio Buttons: Tujuan -->
+                        <div class="form-group">
+                            <label>Purpose of Contact <span style="color: #ef476f;">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="tujuan" value="General Inquiry" required>
+                                    General Inquiry
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tujuan" value="Project Collaboration">
+                                    Project Collaboration
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tujuan" value="Others">
+                                    Others
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Textarea: Mesej -->
+                        <div class="form-group">
+                            <label for="mesej">Your Message <span style="color: #ef476f;">*</span></label>
+                            <textarea id="mesej" name="mesej" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            🚀 Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <p>
+            &copy; 2026 <a href="#home"><b>Muhammad Faiz</b></a>. All Rights Reserved. 
+        </p>
+    </footer>
+
+    <!-- Scroll-to-Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" title="Back to top">
+        ⬆
+    </button>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // =============================================
+        // 1. GREETING POP-UP (Alert Box)
+        // =============================================
+        function showGreeting() {
+            alert(
+                "Hello! 👋\n\n" +
+                "Thank you for visiting my website.\n" +
+                "I am Muhammad Faiz — please fill in the form below to connect!\n\n" +
+                "— Muhammad Faiz"
+            );
+        }
+
+        // =============================================
+        // 2. FORM SUBMISSION with CONFIRM BOX
+        // =============================================
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Get form values
+            var nama = document.getElementById('nama').value;
+            var email = document.getElementById('email').value;
+            var mesej = document.getElementById('mesej').value;
+
+            // Get selected radio button value
+            var tujuanRadios = document.getElementsByName('tujuan');
+            var tujuan = '';
+            for (var i = 0; i < tujuanRadios.length; i++) {
+                if (tujuanRadios[i].checked) {
+                    tujuan = tujuanRadios[i].value;
+                    break;
+                }
+            }
+
+            // Confirm Box (Pop-up Pengesahan)
+            var confirmMessage = 
+                "Please confirm your information:\n\n" +
+                "📝 Name: " + nama + "\n" +
+                "📧 Email: " + email + "\n" +
+                "📌 Purpose: " + tujuan + "\n" +
+                "💬 Message: " + mesej.substring(0, 80) + "...\n\n" +
+                "Are you sure you want to send this message?";
+
+            var isConfirmed = confirm(confirmMessage);
+
+            if (isConfirmed) {
+                // Send to WhatsApp
+                var phone = "60199352469";
+                var text = "Hello Muhammad Faiz,\n\nName: " + nama + "\nEmail: " + email + "\nPurpose: " + tujuan + "\nMessage: " + mesej;
+                var whatsappUrl = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+                window.open(whatsappUrl, '_blank');
+
+                // Reset form
+                document.getElementById('contactForm').reset();
+            } else {
+                alert("❌ Submission cancelled.\nPlease review your information.");
+            }
+        }
+
+        // =============================================
+        // 3. NAVBAR SCROLL EFFECT
+        // =============================================
+        var navbar = document.getElementById('navbar');
+        var navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', function() {
+            // Add scrolled class to navbar
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Update active nav link based on scroll position
+            var sections = document.querySelectorAll('section');
+            var scrollPosition = window.scrollY + (window.innerHeight / 2); // Center of screen
+
+            sections.forEach(function(section) {
+                var sectionTop = section.offsetTop;
+                var sectionHeight = section.offsetHeight;
+                var sectionId = section.getAttribute('id');
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(function(link) {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+
+            // Scroll-to-top button visibility
+            var scrollTopBtn = document.getElementById('scrollTopBtn');
+            if (scrollTopBtn) {
+                if (window.scrollY > 500) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+            }
+        });
+
+        // =============================================
+        // 4. MOBILE MENU TOGGLE
+        // =============================================
+        function toggleMobileMenu() {
+            var navLinks = document.getElementById('navLinks');
+            var hamburger = document.getElementById('hamburger');
+            navLinks.classList.toggle('mobile-open');
+            hamburger.classList.toggle('active');
+        }
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                var navLinks = document.getElementById('navLinks');
+                var hamburger = document.getElementById('hamburger');
+                navLinks.classList.remove('mobile-open');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // =============================================
+        // 5. SCROLL-TO-TOP FUNCTION
+        // =============================================
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // =============================================
+        // 6. SCROLL ANIMATIONS (Intersection Observer)
+        // =============================================
+        var animatedElements = document.querySelectorAll('.fade-in, .slide-left, .slide-right');
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Auto-play YouTube video when about section is in view
+                    if (entry.target.classList.contains('about-image-wrapper') || entry.target.querySelector('#aboutVideo')) {
+                        var videoIframe = entry.target.classList.contains('about-image-wrapper') 
+                                            ? entry.target.querySelector('iframe') 
+                                            : entry.target.querySelector('#aboutVideo');
+                        
+                        if (videoIframe) {
+                            if (!videoIframe.getAttribute('src')) {
+                                videoIframe.setAttribute('src', videoIframe.getAttribute('data-src'));
+                            } else {
+                                // Resume video if already loaded
+                                videoIframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                            }
+                        }
+                    }
+                } else {
+                    // Pause YouTube video when out of view
+                    if (entry.target.classList.contains('about-image-wrapper') || entry.target.querySelector('#aboutVideo')) {
+                        var videoIframe = entry.target.classList.contains('about-image-wrapper') 
+                                            ? entry.target.querySelector('iframe') 
+                                            : entry.target.querySelector('#aboutVideo');
+                        
+                        if (videoIframe && videoIframe.getAttribute('src')) {
+                            // Pause video
+                            videoIframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                        }
+                    }
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        animatedElements.forEach(function(element) {
+            observer.observe(element);
+        });
+
+
+        // =============================================
+        // 8. GALLERY CAROUSEL
+        // =============================================
+        var galleryTrack = document.getElementById('galleryTrack');
+        var gallerySlides = document.querySelectorAll('.gallery-slide');
+        var galleryPrevBtn = document.getElementById('galleryPrevBtn');
+        var galleryNextBtn = document.getElementById('galleryNextBtn');
+        var currentGalleryIndex = 0;
+
+        function updateGallery() {
+            if(!galleryTrack || gallerySlides.length === 0) return;
+
+            // Calculate width based on responsive CSS (350px desktop, 250px mobile + 20px gap)
+            var slideWidth = window.innerWidth <= 768 ? 270 : 370;
+
+            gallerySlides.forEach(function(slide, idx) {
+                if(idx === currentGalleryIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            var containerWidth = document.querySelector('.gallery-carousel').offsetWidth;
+            var offset = (containerWidth / 2) - (currentGalleryIndex * slideWidth) - (slideWidth / 2);
+            galleryTrack.style.transform = 'translateX(' + offset + 'px)';
+        }
+
+        if(galleryTrack) {
+            // Wait for elements to layout properly
+            setTimeout(updateGallery, 100);
+            window.addEventListener('resize', updateGallery);
+
+            galleryNextBtn.addEventListener('click', function() {
+                currentGalleryIndex++;
+                if (currentGalleryIndex >= gallerySlides.length) {
+                    currentGalleryIndex = 0; // Loop back to start
+                }
+                updateGallery();
+            });
+
+            galleryPrevBtn.addEventListener('click', function() {
+                currentGalleryIndex--;
+                if (currentGalleryIndex < 0) {
+                    currentGalleryIndex = gallerySlides.length - 1; // Loop back to end
+                }
+                updateGallery();
+            });
+        }
+    </script>
+</body>
+</html>

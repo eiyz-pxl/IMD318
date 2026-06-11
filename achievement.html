@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Achievement & Projects - Muhammad Faiz Portfolio">
+    <title>Achievement | Muhammad Faiz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============================================
+           ACHIEVEMENT PAGE STYLES (FULL SPLIT SCREEN)
+           ============================================ */
+
+        body {
+            overflow: hidden; /* No scrolling for this view */
+            background: #000;
+        }
+
+        /* Hide the default navbar to maintain a pure cinematic split-screen look, or just style it transparently */
+        .navbar {
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        /* ---- Left Column: Full Picture ---- */
+        .profile-column {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 45vw;
+            height: 100vh;
+            z-index: 5;
+            background: #000;
+        }
+
+        .profile-card {
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        .profile-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Mask to softly blend into the right column */
+            mask-image: linear-gradient(to right, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+        }
+
+        .profile-card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 100px 40px 40px;
+            background: linear-gradient(to top, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0) 100%);
+            text-align: left;
+        }
+
+        .profile-card-info h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .profile-card-info p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* ---- Right Column: Full Screen Slider ---- */
+        .right-content-wrapper {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 55vw;
+            height: 100vh;
+            z-index: 10;
+            background: #111;
+        }
+
+        /* ---- Slider Container ---- */
+        .slider-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); /* Smooth cinematic slide */
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Background Image for the Slide */
+        .slide-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .slide-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            opacity: 0.8; /* Slightly dim image to make text pop */
+            transition: transform 1.5s ease-out;
+        }
+
+        /* Slight zoom effect on active slide */
+        .slide.active .slide-preview img {
+            transform: scale(1.05);
+        }
+
+        /* ---- Explanation Area (Bottom Dark Overlay) ---- */
+        .slide-inner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 120px 80px 50px 50px; /* Right padding to avoid controls */
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0) 100%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 50vh;
+        }
+
+        .slide-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            width: fit-content;
+        }
+
+        .slide-badge.company {
+            background: rgba(6, 214, 160, 0.2);
+            color: #06d6a0;
+            border: 1px solid rgba(6, 214, 160, 0.5);
+        }
+
+        .slide-badge.app {
+            background: rgba(131, 56, 236, 0.2);
+            color: #b785f5;
+            border: 1px solid rgba(131, 56, 236, 0.5);
+        }
+
+        .slide-badge.client {
+            background: rgba(255, 209, 102, 0.2);
+            color: #ffd166;
+            border: 1px solid rgba(255, 209, 102, 0.5);
+        }
+
+        .slide-inner h3 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .slide-inner p {
+            color: #ccc;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .slide-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ---- Slider Controls (Middle Right) ---- */
+        .slider-controls {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .slider-nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .slider-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            border-color: var(--primary-400);
+            background: var(--primary-500);
+            transform: scale(1.1);
+        }
+
+        .slider-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ---- Dots Indicator ---- */
+        .slider-dots {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .slider-dot.active {
+            background: var(--primary-400);
+            box-shadow: 0 0 10px var(--primary-400);
+            height: 24px;
+            border-radius: 4px;
+        }
+
+        .slider-dot:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ---- Slide Counter (Hidden as requested) ---- */
+        .slide-counter {
+            display: none;
+        }
+
+        /* ---- Floating Title ---- */
+        .floating-title {
+            position: absolute;
+            top: 100px;
+            left: 50px;
+            z-index: 15;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 700;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 900px) {
+            body {
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            .profile-column {
+                position: relative;
+                width: 100%;
+                height: 50vh;
+            }
+            .right-content-wrapper {
+                position: relative;
+                width: 100%;
+                height: 60vh;
+            }
+            .slide-inner {
+                padding: 40px 20px;
+                min-height: 40vh;
+            }
+            .slide-inner h3 {
+                font-size: 1.8rem;
+            }
+            .slider-controls {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 5%;">
+            <a href="index.html#home" class="nav-logo" style="color: #fff; text-decoration: none; font-size: 1.25rem; font-weight: 800;">MuhammadFaiz<span style="color: #06d6a0;">.</span></a>
+            <ul style="list-style: none; display: flex; gap: 30px;">
+                <li><a href="index.html#home" style="color: #fff; text-decoration: none; font-weight: 500; font-size: 0.95rem;">Home</a></li>
+                <li><a href="index.html#contact" style="color: #fff; text-decoration: none; font-weight: 500; font-size: 0.95rem;">Contact Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- LEFT COLUMN: Profile Picture (Fixed Full Height) -->
+    <div class="profile-column fade-in">
+        <div class="profile-card">
+            <img src="images/achievement.jpg" alt="Muhammad Faiz - Profile Photo">
+            <div class="profile-card-info">
+                <h1>My Achievements</h1>
+                <p>Web Developer & Software Engineering</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Full Screen Project Slider -->
+    <div class="right-content-wrapper fade-in">
+    
+
+        <div class="slider-wrapper">
+            <div class="slider-track" id="sliderTrack">
+
+                <!-- SLIDE 1 -->
+                <div class="slide active" id="slide-0">
+                    <div class="slide-preview">
+                        <img src="images/project1.jpg" alt="Preview My Own Company Website">
+                    </div>
+                    <div class="slide-inner">
+                        <span class="slide-badge company">Company Website</span>
+                        <h3>My Own Company Website</h3>
+                        <p>
+                            Designed and developed my own company website from scratch. 
+                            The website features a modern, responsive design with smooth animations, 
+                            a dynamic landing page, service showcase, integrated contact form, and function for making agreement with customers via various devices.
+                        </p>
+                        <div class="slide-tech">
+                            <span class="tech-tag">Astro</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Digital Agreement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2 -->
+                <div class="slide" id="slide-1">
+                    <div class="slide-preview">
+                        <img src="images/project2.jpg" alt="Preview DuitFlow App">
+                    </div>
+                    <div class="slide-inner">
+                        <span class="slide-badge app">Accounting App</span>
+                        <h3>DuitFlow</h3>
+                        <p>
+                            Built DuitFlow, a custom personal finance tracking application. 
+                            Users can track income and expenses, set budget goals,creating e-invoice and 
+                            visualize spending patterns through interactive charts.
+                        </p>
+                        <div class="slide-tech">
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">UI/UX Design</span>
+                            <span class="tech-tag">e-invoice integration</span>
+                            <span class="tech-tag">Accounting Features</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div class="slide" id="slide-2">
+                    <div class="slide-preview">
+                        <img src="images/project3.jpg" alt="Preview Client Company Website">
+                    </div>
+                    <div class="slide-inner">
+                        <span class="slide-badge client">👤 Client Project</span>
+                        <h3>Client's Company Website</h3>
+                        <p>
+                            Delivered a fully customized website for an external client's business. 
+                            Worked closely with the client to understand their brand identity, 
+                            then created a pixel-perfect design with SEO optimization.
+                        </p>
+                        <div class="slide-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">SEO</span>
+                            <span class="tech-tag">Client Collab</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Slider Controls (Middle Right) -->
+        <div class="slider-controls">
+            <div class="slider-nav-buttons">
+                <button class="slider-btn" id="prevBtn" onclick="prevSlide()">❮</button>
+            </div>
+            
+            <div class="slider-dots">
+                <button class="slider-dot active" id="dot-0" onclick="goToSlide(0)"></button>
+                <button class="slider-dot" id="dot-1" onclick="goToSlide(1)"></button>
+                <button class="slider-dot" id="dot-2" onclick="goToSlide(2)"></button>
+            </div>
+
+            <div class="slider-nav-buttons" style="margin-top: 10px;">
+                <button class="slider-btn" id="nextBtn" onclick="nextSlide()">❯</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // =============================================
+        // 1. SLIDER VARIABLES
+        // =============================================
+        var currentIndex = 0;
+        var totalSlides = 3;
+        var sliderTrack = document.getElementById('sliderTrack');
+        var slides = document.querySelectorAll('.slide');
+        var dots = document.querySelectorAll('.slider-dot');
+        var currentSlideEl = document.getElementById('currentSlide');
+
+        // =============================================
+        // 2. GO TO SPECIFIC SLIDE (onClick)
+        // =============================================
+        function goToSlide(index) {
+            slides.forEach(function(slide) {
+                slide.classList.remove('active');
+            });
+            dots.forEach(function(dot) {
+                dot.classList.remove('active');
+            });
+
+            currentIndex = index;
+
+            // Slide vertically or horizontally? 
+            // The arrows are up/down, so let's slide vertically for a cooler effect? 
+            // Wait, the CSS is flex-row (horizontal). Let's stick to horizontal slide but controls are vertical.
+            sliderTrack.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+
+            slides[currentIndex].classList.add('active');
+            dots[currentIndex].classList.add('active');
+
+            currentSlideEl.textContent = currentIndex + 1;
+        }
+
+        // =============================================
+        // 3. NEXT/PREV
+        // =============================================
+        function nextSlide() {
+            var nextIndex = currentIndex + 1;
+            if (nextIndex >= totalSlides) nextIndex = 0;
+            goToSlide(nextIndex);
+        }
+
+        function prevSlide() {
+            var prevIndex = currentIndex - 1;
+            if (prevIndex < 0) prevIndex = totalSlides - 1;
+            goToSlide(prevIndex);
+        }
+
+        // =============================================
+        // 4. ANIMATION INIT
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.fade-in').forEach(function(el) {
+                el.classList.add('visible');
+            });
+        });
+
+        // =============================================
+        // 5. KEYBOARD NAV
+        // =============================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
